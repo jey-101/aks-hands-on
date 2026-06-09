@@ -1,0 +1,10 @@
+# 01-aks-foundation/terraform.tfvars.example
+
+project            = "jk"
+environment        = "dev"
+location           = "eastus"
+kubernetes_version = "1.28.3"
+tags = {
+  department = "IT"
+  cost_center = "12345"
+}
