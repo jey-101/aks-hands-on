@@ -62,13 +62,11 @@ This file tracks every command executed during the setup of the Azure DevOps Por
     - **VM Size**: `Standard_B2s` was not available; updated to `Standard_D2s_v3`.
     - **Network Overlap**: Default service CIDR overlapped with VNet; updated to `10.1.0.0/16`.
 
-### Phase 3: Repository Initialization
-**Goal**: Version control the infrastructure code.
+### Phase 4: Cost Management
+**Goal**: Reduce burn rate when the environment is not in use.
 
-7.  **Initialize Git**:
+8.  **Stop AKS Cluster**:
     ```powershell
-    git init
-    git add .
-    git commit -m "feat: initial foundation for AKS hands-on portfolio"
+    az aks stop --name jk-dev-aks-eastus --resource-group jk-dev-rg-eastus
     ```
-    *Rationale*: Establish a source of truth for the codebase.
+    *Rationale*: Azure allows stopping the cluster to cease billing for the underlying VM nodes while keeping the control plane and configuration intact. (Equivalent to stopping an EC2 instance in AWS).
